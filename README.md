@@ -13,7 +13,7 @@
 
 <p align="center">
   A complete Lean 4 formalization of the Poincare conjecture,<br>
-  with a proof blueprint and blueprint-only mathematical references.
+  with a proof blueprint, mathematical references, and a partial do Carmo formalization.
 </p>
 
 The formalization has passed a full Lean build and Comparator verification.
@@ -35,13 +35,15 @@ the mathematical dependency structure of the proof, independently of any one
 book's chapter order. Its [18-chapter Horizon blueprint](PoincareConjecture/blueprint/content.tex)
 explains the implemented proof; the snapshot retains its outstanding editorial
 review status. Blueprints following individual books and articles are
-collected under [`references/`](references/) as blueprint-only reading material.
+collected under [`references/`](references/). The partial
+[`DoCarmoLib`](references/DoCarmo/) formalization is retained with its blueprint
+and Lean source links; the other references are blueprint-only reading material.
 
 ## Repository structure
 
 ```text
 PoincareConjecture/     primary custom blueprint and Lean library
-references/            book and article blueprints, without Lean packages
+references/            book and article blueprints, plus DoCarmoLib and its shared package
 config.yaml            hgraph workspace and website manifest
 site/                  authored website content, graph settings, reviews and assets
 ```

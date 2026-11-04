@@ -12,8 +12,9 @@
       history.replaceState(history.state, '', location.pathname + location.search
         + '#/references/' + location.hash.slice(prefix.length));
     }
+    const doCarmo = /^#\/references\/DoCarmo(?:\/|$)/.test(location.hash);
     document.documentElement.dataset.blueprintOnly =
-      String(location.hash.startsWith('#/references/'));
+      String(location.hash.startsWith('#/references/') && !doCarmo);
     labelReferenceContents();
   }
   redirectReference();

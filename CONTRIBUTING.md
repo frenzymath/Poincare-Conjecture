@@ -1,8 +1,9 @@
 # Contributing
 
 `PoincareConjecture/` contains the primary proof, organized by mathematical
-dependency. `references/` holds book and article blueprints only. Their site
-configurations use `lean: []`; only the primary project is a Lean package.
+dependency. `references/` holds book and article blueprints, plus the partial
+`DoCarmo/` formalization and its `shared/` dependency. Do Carmo's site configuration
+discovers `DoCarmoLib`; other reference configurations use `lean: []`.
 Keep changes focused and
 preserve the pinned Lean toolchains and mathlib revisions.
 
@@ -64,7 +65,9 @@ checks current Lean declaration names, complete node linkage, references,
 citations, and the dependency graph for missing nodes and cycles. Historical
 reviews describe the imported snapshot; they do not certify later edits.
 The site build regenerates its blueprint map from the staged current graph.
-Reference projects keep `lean: []` and do not display formalization progress.
+Do Carmo's reference blueprint links to its restored Lean declarations and displays
+formalization progress. Other reference projects keep `lean: []` and do not
+display formalization progress.
 
 ## Website
 

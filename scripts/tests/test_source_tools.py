@@ -63,14 +63,22 @@ public axiom assumption : Prop
 
 
 class SiteStagingTests(unittest.TestCase):
-    def test_reference_configs_disable_lean_and_packages_are_removed(self):
+    def test_only_docarmo_reference_discovers_its_restored_lean_package(self):
         import yaml
         repo = SCRIPTS.parent
         for config in (repo / 'site/projects/references').glob('*/config.yaml'):
-            self.assertEqual(yaml.safe_load(config.read_text())['lean'], [], str(config))
-        self.assertFalse(list((repo / 'references').rglob('*.lean')))
-        self.assertFalse(list((repo / 'references').rglob('lean-toolchain')))
-        self.assertFalse(list((repo / 'references').rglob('lake-manifest.json')))
+            settings = yaml.safe_load(config.read_text())
+            docarmo = config.parent.name == 'DoCarmo'
+            self.assertEqual(settings['lean'], ['DoCarmoLib'] if docarmo else [], str(config))
+            self.assertEqual(settings['site']['progress'], docarmo, str(config))
+        self.assertTrue((repo / 'references/DoCarmo/DoCarmoLib.lean').is_file())
+        self.assertTrue((repo / 'references/DoCarmo/DoCarmoLib/Riemannian').is_dir())
+        self.assertTrue((repo / 'references/shared/Shared.lean').is_file())
+        for source in (repo / 'references').rglob('*.lean'):
+            self.assertIn(source.relative_to(repo / 'references').parts[0], {'DoCarmo', 'shared'})
+        for filename in ('lean-toolchain', 'lake-manifest.json'):
+            packages = {path.parent.name for path in (repo / 'references').rglob(filename)}
+            self.assertEqual(packages, {'DoCarmo', 'shared'})
 
     def test_legacy_routes_are_injected_before_the_page_loads(self):
         with tempfile.TemporaryDirectory() as directory:

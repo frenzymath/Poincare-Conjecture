@@ -119,7 +119,7 @@ def check(repo):
     configs = repo / 'site/projects'
     for entry in yaml.safe_load((repo / 'config.yaml').read_text())['projects']:
         config = yaml.safe_load((configs / entry['root'] / 'config.yaml').read_text())
-        if bool(config.get('lean')) != (entry['root'] == 'PoincareConjecture'):
+        if bool(config.get('lean')) != (entry['root'] in {'PoincareConjecture', 'references/DoCarmo'}):
             issues.append(f"Unexpected formalization project: {entry['root']}")
     return dict(chapters=len(chapters), statements=len(statements),
                 linked_statements=len(statements)-len(unlinked), unlinked_statements=unlinked,

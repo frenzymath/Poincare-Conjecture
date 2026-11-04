@@ -1,11 +1,12 @@
-> This reference is now blueprint-only. Its Lean sources and Lake package have
-> been removed; earlier formalization and build notes below are historical.
-> The active proof library is in `../../PoincareConjecture/`.
-
 # do Carmo - Riemannian Geometry
 
 A source-based Lean 4 formalization and blueprint following Manfredo P. do
 Carmo, *Riemannian Geometry*.
+
+The partial formalization's Lean sources, Lake pins and shared dependency
+were restored unchanged from commit `5a9e2acd61c33320a2e6232e502d2189385f5157`.
+The website discovers `DoCarmoLib/` and displays its linked declarations and
+formalization progress. This restoration did not rerun Lean builds.
 
 `DoCarmoLib` develops metrics, connections, curvature, geodesics, Jacobi
 fields, the exponential map, Hopf-Rinow, and comparison geometry in the order
